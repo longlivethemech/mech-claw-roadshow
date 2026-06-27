@@ -1,0 +1,350 @@
+.tf-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  letter-spacing: 0;
+}
+
+.tf-root * {
+  letter-spacing: 0;
+}
+
+.tf-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--rule) 60%, var(--surface) 40%) 1px, color-mix(in srgb, var(--surface) 100%, var(--surface) 0%) 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--rule) 60%, var(--surface) 40%) 1px, color-mix(in srgb, var(--surface) 100%, var(--surface) 0%) 1px);
+  background-size: 72px 72px;
+}
+
+.tf-root > .scene-fade {
+  z-index: 2;
+}
+
+.tf-scene {
+  position: absolute;
+  inset: 0;
+  padding: 90px 116px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tf-kicker {
+  margin-bottom: 24px;
+  color: var(--text-mute);
+  font-size: 20px;
+  text-transform: uppercase;
+}
+
+.tf-title {
+  align-items: center;
+  text-align: center;
+}
+
+.tf-title-main,
+.tf-final-title {
+  font-size: 94px;
+  line-height: 1.12;
+}
+
+.tf-body {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.tf-copy-title {
+  font-size: 86px;
+  line-height: 1.12;
+}
+
+.tf-media-frame {
+  position: relative;
+  height: 620px;
+  border: 2px solid var(--rule);
+  background: var(--surface-2);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--card-shadow);
+}
+
+.tf-media-frame video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tf-media-frame video {
+  opacity: 0.86;
+}
+
+.tf-media-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--surface), color-mix(in srgb, var(--surface) 0%, var(--surface) 100%));
+  opacity: 0.34;
+}
+
+.tf-media-label {
+  position: absolute;
+  left: 26px;
+  bottom: 24px;
+  z-index: 1;
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+.tf-keywords {
+  align-items: center;
+}
+
+.tf-key-row {
+  width: 1280px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.tf-key-row-four {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.tf-key-card {
+  min-height: 210px;
+  padding: 34px;
+  border: 2px solid var(--rule);
+  background: color-mix(in srgb, var(--surface-2) 74%, var(--surface) 26%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.tf-key-index {
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.tf-key-card strong {
+  font-size: 42px;
+  line-height: 1.12;
+}
+
+.tf-desktop {
+  align-items: center;
+}
+
+.tf-desktop-frame {
+  position: relative;
+  width: 1120px;
+  height: 560px;
+  border: 2px solid var(--rule);
+  background: color-mix(in srgb, var(--surface-2) 76%, var(--surface) 24%);
+  overflow: hidden;
+}
+
+.tf-window {
+  position: absolute;
+  left: 90px;
+  top: 90px;
+  width: 620px;
+  height: 360px;
+  padding: 74px 42px 42px;
+  border: 2px solid var(--rule);
+  background: var(--surface);
+}
+
+.tf-window-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 44px;
+  border-bottom: 2px solid var(--rule);
+  background: var(--surface-3);
+}
+
+.tf-window strong {
+  display: block;
+  font-size: 62px;
+  margin-bottom: 24px;
+}
+
+.tf-window span:last-child {
+  font-size: 28px;
+  color: var(--text-2);
+}
+
+.tf-local-core {
+  position: absolute;
+  right: 110px;
+  top: 150px;
+  width: 260px;
+  height: 260px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 3px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 34px;
+  line-height: 1.2;
+  box-shadow: 0 0 64px var(--accent-soft);
+}
+
+.tf-cloud {
+  align-items: center;
+  text-align: center;
+}
+
+.tf-cloud-title {
+  font-size: 84px;
+  line-height: 1.12;
+}
+
+.tf-cloud-stack {
+  width: 980px;
+  margin-top: 54px;
+  display: grid;
+  gap: 18px;
+}
+
+.tf-cloud-line {
+  height: 92px;
+  padding: 0 34px;
+  border: 2px solid var(--rule);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.tf-cloud-pulse {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 38px var(--accent-glow);
+  animation: tf-pulse 1.5s var(--ease-soft) infinite;
+}
+
+@keyframes tf-pulse {
+  0%, 100% { transform: scale(0.7); opacity: 0.55; }
+  50% { transform: scale(1); opacity: 1; }
+}
+
+.tf-cloud-line strong {
+  font-size: 38px;
+}
+
+.tf-exo {
+  align-items: center;
+  text-align: center;
+}
+
+.tf-exo-diagram {
+  width: 1120px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.tf-soul,
+.tf-exo-shell {
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--rule);
+  background: var(--surface-2);
+  font-size: 58px;
+  font-weight: 900;
+}
+
+.tf-soul {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 64px var(--accent-soft);
+}
+
+.tf-exo-note {
+  margin-top: 44px;
+  font-size: 34px;
+  color: var(--text-2);
+}
+
+.tf-loop {
+  align-items: center;
+}
+
+.tf-loop-stage {
+  position: relative;
+  width: 820px;
+  height: 460px;
+}
+
+.tf-loop-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+}
+
+.tf-loop-svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-dasharray: 42 22;
+  animation: tf-loop 2.1s linear infinite;
+}
+
+@keyframes tf-loop {
+  to { stroke-dashoffset: -128; }
+}
+
+.tf-loop-node {
+  position: absolute;
+  width: 180px;
+  height: 86px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--rule);
+  background: var(--surface-2);
+  font-size: 30px;
+  font-weight: 900;
+  z-index: 1;
+}
+
+.tf-loop-node-0 { left: 320px; top: 24px; }
+.tf-loop-node-1 { right: 40px; top: 190px; }
+.tf-loop-node-2 { left: 320px; bottom: 22px; }
+.tf-loop-node-3 { left: 40px; top: 190px; }
+
+.tf-final {
+  align-items: center;
+  text-align: center;
+}
+
+.tf-final-tags {
+  margin-top: 54px;
+  display: flex;
+  gap: 18px;
+}
+
+.tf-final-tag {
+  min-width: 210px;
+  padding: 22px 30px;
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 70%, var(--surface) 30%);
+  font-size: 34px;
+  font-weight: 900;
+}

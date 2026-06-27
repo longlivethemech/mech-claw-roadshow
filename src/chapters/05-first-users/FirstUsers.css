@@ -1,0 +1,357 @@
+.fu-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  letter-spacing: 0;
+}
+
+.fu-root * {
+  letter-spacing: 0;
+}
+
+.fu-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--rule) 58%, var(--surface) 42%) 1px, color-mix(in srgb, var(--surface) 100%, var(--surface) 0%) 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--rule) 58%, var(--surface) 42%) 1px, color-mix(in srgb, var(--surface) 100%, var(--surface) 0%) 1px);
+  background-size: 90px 90px;
+}
+
+.fu-radar {
+  position: absolute;
+  left: 80px;
+  bottom: 70px;
+  width: 390px;
+  height: 390px;
+  border: 2px solid var(--rule);
+  border-radius: 50%;
+  opacity: 0.36;
+}
+
+.fu-radar::before,
+.fu-radar::after {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--accent);
+  border-radius: inherit;
+  opacity: 0.44;
+}
+
+.fu-radar::before { inset: 74px; }
+.fu-radar::after { inset: 144px; }
+
+.fu-root > .scene-fade {
+  z-index: 2;
+}
+
+.fu-scene {
+  position: absolute;
+  inset: 0;
+  padding: 90px 116px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.fu-kicker {
+  margin-bottom: 24px;
+  font-size: 20px;
+  color: var(--text-mute);
+  text-transform: uppercase;
+}
+
+.fu-entry {
+  align-items: center;
+  text-align: center;
+}
+
+.fu-not-title {
+  font-size: 98px;
+  line-height: 1.12;
+}
+
+.fu-not-sub {
+  margin-top: 36px;
+  font-size: 34px;
+  color: var(--text-2);
+}
+
+.fu-co {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  align-items: center;
+  gap: 62px;
+}
+
+.fu-co-title {
+  max-width: 1040px;
+  font-size: 96px;
+  line-height: 1.12;
+}
+
+.fu-community-board {
+  position: relative;
+  height: 760px;
+}
+
+.fu-media-slot {
+  position: absolute;
+  border: 2px dashed var(--rule);
+  background: color-mix(in srgb, var(--surface-2) 78%, var(--surface) 22%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.fu-media-slot::before {
+  content: "";
+  position: absolute;
+  inset: 24px;
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, var(--rule) 52%);
+  opacity: 0.52;
+  z-index: 1;
+}
+
+.fu-media-slot video,
+.fu-media-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fu-media-slot video.is-missing,
+.fu-media-slot img.is-missing {
+  display: none;
+}
+
+.fu-media-video {
+  left: 0;
+  top: 0;
+  width: 900px;
+  height: 516px;
+}
+
+.fu-media-image {
+  right: 0;
+  bottom: 0;
+  width: 400px;
+  height: 200px;
+}
+
+.fu-signal {
+  position: absolute;
+  right: 210px;
+  top: 250px;
+  width: 430px;
+  height: 430px;
+}
+
+.fu-signal-core {
+  position: absolute;
+  inset: 150px;
+  border: 3px solid var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 58px var(--accent-soft);
+}
+
+.fu-signal-ring {
+  position: absolute;
+  inset: 20px;
+  border: 2px solid var(--rule);
+  border-radius: 50%;
+  animation: fu-ring 2.6s var(--ease-soft) infinite;
+}
+
+.fu-signal-ring-2 {
+  inset: 90px;
+  animation-delay: -1s;
+  border-color: var(--accent);
+}
+
+@keyframes fu-ring {
+  0%, 100% { transform: scale(0.9); opacity: 0.3; }
+  50% { transform: scale(1.04); opacity: 0.8; }
+}
+
+.fu-wall {
+  align-items: center;
+}
+
+.fu-group-wall {
+  width: 1320px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.fu-group-card {
+  min-height: 164px;
+  padding: 30px;
+  border: 2px solid var(--rule);
+  background: color-mix(in srgb, var(--surface-2) 72%, var(--surface) 28%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.fu-group-index,
+.fu-card-tag,
+.fu-input-index {
+  color: var(--accent);
+  font-size: 17px;
+  text-transform: uppercase;
+}
+
+.fu-group-card strong {
+  font-size: 42px;
+  line-height: 1.08;
+}
+
+.fu-need {
+  align-items: center;
+}
+
+.fu-need-split {
+  width: 1360px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 28px;
+}
+
+.fu-need-card {
+  position: relative;
+  min-height: 360px;
+  padding: 46px;
+  border: 2px solid var(--rule);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 26px;
+  overflow: hidden;
+}
+
+.fu-need-card strong {
+  font-size: 66px;
+  line-height: 1.12;
+}
+
+.fu-need-muted {
+  opacity: 0.5;
+}
+
+.fu-need-strong {
+  border-color: var(--accent);
+  box-shadow: 0 0 70px var(--accent-soft);
+}
+
+.fu-need-line {
+  position: absolute;
+  left: 70px;
+  right: 70px;
+  height: 5px;
+  background: var(--accent);
+  transform: rotate(-5deg);
+}
+
+.fu-places {
+  align-items: center;
+  text-align: center;
+}
+
+.fu-places-title {
+  font-size: 82px;
+  line-height: 1.12;
+}
+
+.fu-place-strip {
+  margin-top: 62px;
+  width: 1320px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.fu-place-card {
+  height: 190px;
+  border: 2px solid var(--rule);
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  gap: 10px;
+}
+
+.fu-place-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 38px var(--accent-glow);
+}
+
+.fu-place-card strong {
+  font-size: 42px;
+}
+
+.fu-relation {
+  align-items: center;
+  text-align: center;
+}
+
+.fu-input-loop {
+  position: relative;
+  width: 900px;
+  height: 280px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.fu-loop-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+  z-index: 0;
+}
+
+.fu-loop-svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-dasharray: 36 18;
+  animation: fu-loop 2s linear infinite;
+}
+
+@keyframes fu-loop {
+  to { stroke-dashoffset: -108; }
+}
+
+.fu-input-card {
+  position: relative;
+  z-index: 1;
+  height: 138px;
+  border: 2px solid var(--rule);
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  gap: 8px;
+}
+
+.fu-input-card strong {
+  font-size: 42px;
+}
+
+.fu-relation-title {
+  margin-top: 54px;
+  font-size: 86px;
+  line-height: 1.1;
+}

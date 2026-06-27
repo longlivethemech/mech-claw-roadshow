@@ -1,24 +1,22 @@
 import type { ChapterDef } from "./types";
 import Coldopen from "../chapters/01-coldopen/Coldopen";
 import { narrations as coldopenNarrations } from "../chapters/01-coldopen/narrations";
-import Vision from "../chapters/02-vision/Vision";
-import { narrations as visionNarrations } from "../chapters/02-vision/narrations";
-import Founder from "../chapters/03-founder/Founder";
-import { narrations as founderNarrations } from "../chapters/03-founder/narrations";
-import WhyNow from "../chapters/04-why-now/WhyNow";
-import { narrations as whyNowNarrations } from "../chapters/04-why-now/narrations";
-import Market from "../chapters/05-market/Market";
-import { narrations as marketNarrations } from "../chapters/05-market/narrations";
-import FirstStep from "../chapters/06-first-step/FirstStep";
-import { narrations as firstStepNarrations } from "../chapters/06-first-step/narrations";
-import TechMoat from "../chapters/07-tech-moat/TechMoat";
-import { narrations as techMoatNarrations } from "../chapters/07-tech-moat/narrations";
-import Versus from "../chapters/08-vs/Versus";
-import { narrations as versusNarrations } from "../chapters/08-vs/narrations";
-import Northstar from "../chapters/09-northstar/Northstar";
-import { narrations as northstarNarrations } from "../chapters/09-northstar/narrations";
-import Studio from "../chapters/10-studio/Studio";
-import { narrations as studioNarrations } from "../chapters/10-studio/narrations";
+import ChildMachine from "../chapters/02-child-machine/ChildMachine";
+import { narrations as childMachineNarrations } from "../chapters/02-child-machine/narrations";
+import DigimonStructure from "../chapters/03-digimon-structure/DigimonStructure";
+import { narrations as digimonStructureNarrations } from "../chapters/03-digimon-structure/narrations";
+import ProductDefinition from "../chapters/04-product-definition/ProductDefinition";
+import { narrations as productDefinitionNarrations } from "../chapters/04-product-definition/narrations";
+import FirstUsers from "../chapters/05-first-users/FirstUsers";
+import { narrations as firstUsersNarrations } from "../chapters/05-first-users/narrations";
+import MarketLandscape from "../chapters/06-market-landscape/MarketLandscape";
+import { narrations as marketLandscapeNarrations } from "../chapters/06-market-landscape/narrations";
+import ThreeForms from "../chapters/06-three-forms/ThreeForms";
+import { narrations as threeFormsNarrations } from "../chapters/06-three-forms/narrations";
+import WhyNowV2 from "../chapters/07-why-now-v2/WhyNowV2";
+import { narrations as whyNowV2Narrations } from "../chapters/07-why-now-v2/narrations";
+import NorthstarV2 from "../chapters/08-northstar-v2/NorthstarV2";
+import { narrations as northstarV2Narrations } from "../chapters/08-northstar-v2/narrations";
 
 /**
  * Order = order of presentation.
@@ -34,62 +32,56 @@ import { narrations as studioNarrations } from "../chapters/10-studio/narrations
 export const CHAPTERS: ChapterDef[] = [
   {
     id: "coldopen",
-    title: "开场·定位",
+    title: "开场·能力代管",
     narrations: coldopenNarrations,
     Component: Coldopen,
   },
   {
-    id: "vision",
-    title: "愿景·必然",
-    narrations: visionNarrations,
-    Component: Vision,
+    id: "child-machine",
+    title: "Child Machine",
+    narrations: childMachineNarrations,
+    Component: ChildMachine,
   },
   {
-    id: "founder",
-    title: "为什么是我们",
-    narrations: founderNarrations,
-    Component: Founder,
+    id: "digimon-structure",
+    title: "共同经历",
+    narrations: digimonStructureNarrations,
+    Component: DigimonStructure,
   },
   {
-    id: "why-now",
+    id: "product-definition",
+    title: "产品定义",
+    narrations: productDefinitionNarrations,
+    Component: ProductDefinition,
+  },
+  {
+    id: "first-users",
+    title: "第一批用户",
+    narrations: firstUsersNarrations,
+    Component: FirstUsers,
+  },
+  {
+    id: "market-landscape",
+    title: "市场参照",
+    narrations: marketLandscapeNarrations,
+    Component: MarketLandscape,
+  },
+  {
+    id: "three-forms",
+    title: "三端一体",
+    narrations: threeFormsNarrations,
+    Component: ThreeForms,
+  },
+  {
+    id: "why-now-v2",
     title: "为什么现在",
-    narrations: whyNowNarrations,
-    Component: WhyNow,
+    narrations: whyNowV2Narrations,
+    Component: WhyNowV2,
   },
   {
-    id: "market",
-    title: "市场地图",
-    narrations: marketNarrations,
-    Component: Market,
-  },
-  {
-    id: "first-step",
-    title: "第一步·5–10岁",
-    narrations: firstStepNarrations,
-    Component: FirstStep,
-  },
-  {
-    id: "tech-moat",
-    title: "技术护城河",
-    narrations: techMoatNarrations,
-    Component: TechMoat,
-  },
-  {
-    id: "vs",
-    title: "和竞品的区别",
-    narrations: versusNarrations,
-    Component: Versus,
-  },
-  {
-    id: "northstar",
-    title: "北极星·收尾",
-    narrations: northstarNarrations,
-    Component: Northstar,
-  },
-  {
-    id: "studio",
-    title: "工作室",
-    narrations: studioNarrations,
-    Component: Studio,
+    id: "northstar-v2",
+    title: "北极星",
+    narrations: northstarV2Narrations,
+    Component: NorthstarV2,
   },
 ];
