@@ -1,0 +1,248 @@
+/* Chapter 03 · cost-loop — prefix .cl- */
+
+.cl-scene {
+  justify-content: center;
+}
+
+.cl-rise {
+  animation: rise-in 620ms var(--ease-quart) both;
+}
+
+.cl-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 820px;
+  gap: 60px;
+  align-items: center;
+}
+
+/* ═══ 左列 ═══ */
+
+.cl-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.cl-open-h {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 92px;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.cl-open-em {
+  color: var(--accent);
+  text-shadow: 0 0 60px var(--accent-soft);
+}
+
+/* 因果链（逐 step 累积） */
+.cl-chain {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.cl-chain-row {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  line-height: 1.2;
+  animation: cl-row-in 480ms var(--ease-expo) both;
+}
+@keyframes cl-row-in {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.cl-chain-idx {
+  font-size: 15px;
+  min-width: 34px;
+}
+.cl-chain-arrow {
+  font-family: var(--font-display-en);
+  font-weight: 400;
+}
+.cl-chain-row.is-active {
+  font-size: 46px;
+  color: var(--text);
+}
+.cl-chain-row.is-active .cl-chain-effect {
+  color: var(--accent);
+}
+.cl-chain-row.is-active .cl-chain-arrow {
+  color: var(--accent);
+}
+.cl-chain-row.is-past {
+  font-size: 30px;
+  color: var(--text-mute);
+}
+.cl-chain-row.is-past .cl-chain-idx {
+  color: var(--text-faint);
+}
+
+/* 判决 */
+.cl-verdict-l1 {
+  font-family: var(--font-body);
+  font-size: 34px;
+  color: var(--text-2);
+}
+.cl-verdict-l2 {
+  margin-top: 14px;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 66px;
+  line-height: 1.2;
+  color: var(--text);
+}
+.cl-verdict-em {
+  color: var(--accent);
+  text-shadow: 0 0 50px var(--accent-soft);
+}
+
+/* ═══ 右：循环图 ═══ */
+
+.cl-diagram {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+.cl-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 880px;
+}
+
+/* 幽灵环：虚线，开场画出 */
+.cl-ghost {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 3;
+  stroke-dasharray: 0.012 0.012;
+  stroke-dashoffset: 1;
+  animation: cl-ghost-draw 1600ms var(--ease-soft) 300ms both;
+}
+@keyframes cl-ghost-draw {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 弧段 */
+.cl-arc {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke 600ms var(--ease-soft);
+}
+.cl-arc.is-new {
+  stroke: var(--accent);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: cl-arc-draw 950ms var(--ease-expo) 150ms forwards;
+  filter: drop-shadow(0 0 12px var(--accent-glow));
+}
+@keyframes cl-arc-draw {
+  to { stroke-dashoffset: 0; }
+}
+.cl-arc.is-locked {
+  stroke: var(--accent);
+  filter: drop-shadow(0 0 14px var(--accent-glow));
+}
+.cl-arc-head {
+  fill: var(--text-2);
+  transition: fill 600ms var(--ease-soft);
+}
+.cl-arc-head.is-new {
+  fill: var(--accent);
+  opacity: 0;
+  animation: fade-in 250ms var(--ease-quart) 950ms forwards;
+}
+.cl-arc-head.is-locked {
+  fill: var(--accent);
+}
+
+/* 节点 */
+.cl-node {
+  opacity: 0;
+}
+.cl-node.is-on {
+  opacity: 1;
+  animation: cl-node-pop 460ms var(--ease-expo) both;
+}
+@keyframes cl-node-pop {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.cl-node-ring {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 3;
+}
+.cl-node-fill {
+  fill: var(--surface-2);
+}
+.cl-node-label {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 50px;
+  fill: var(--text-2);
+}
+.cl-node-sub {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  fill: var(--text-mute);
+}
+
+/* 热节点：主题橙色焦点卡 */
+.cl-node.is-hot .cl-node-fill {
+  fill: var(--accent);
+}
+.cl-node.is-hot .cl-node-ring {
+  stroke: var(--accent);
+  filter: drop-shadow(0 0 22px var(--accent-glow));
+}
+.cl-node.is-hot .cl-node-label {
+  fill: var(--surface);
+}
+.cl-node.is-hot .cl-node-sub {
+  fill: var(--surface);
+  opacity: 0.75;
+}
+
+/* 锁死态：全环节点描边转橙 */
+.cl-node.is-locked .cl-node-ring {
+  stroke: var(--accent);
+}
+
+/* 中心锁死章 */
+.cl-lock {
+  opacity: 0;
+  animation: cl-lock-in 520ms var(--ease-expo) 1000ms both;
+  transform-origin: 500px 430px;
+}
+@keyframes cl-lock-in {
+  from { opacity: 0; transform: scale(1.9) rotate(-4deg); }
+  70%  { opacity: 1; transform: scale(0.96) rotate(0.6deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0); }
+}
+.cl-lock-cn {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 84px;
+  fill: var(--accent);
+}
+.cl-lock-en {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.5em;
+  fill: var(--text-mute);
+}

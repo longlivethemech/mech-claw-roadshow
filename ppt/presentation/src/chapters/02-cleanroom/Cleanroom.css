@@ -1,0 +1,364 @@
+/* Chapter 02 · cleanroom — prefix .cr- */
+
+.cr-scene {
+  justify-content: flex-start;
+}
+
+.cr-rise {
+  animation: rise-in 620ms var(--ease-quart) both;
+}
+
+/* ═══ Scene A · 观察窗 ═══ */
+
+.cr-open {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 640px;
+  gap: 80px;
+  align-items: center;
+}
+.cr-open-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.cr-open-h {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 96px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.cr-open-em {
+  color: var(--accent);
+  text-shadow: 0 0 60px var(--accent-soft);
+}
+.cr-open-note {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-mute);
+}
+
+/* 观察窗 chamber */
+.cr-chamber {
+  position: relative;
+  height: 100%;
+  max-height: 860px;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: var(--surface-2);
+  box-shadow: var(--card-shadow);
+  animation: cr-window-open 900ms var(--ease-expo) 400ms both;
+}
+@keyframes cr-window-open {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+.cr-chamber-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cr-chamber.is-dim .cr-chamber-img {
+  filter: grayscale(0.5) brightness(0.72);
+}
+
+/* 一次性扫描线 */
+.cr-chamber-scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 26px var(--accent-glow);
+  opacity: 0;
+  animation: cr-scan 2200ms var(--ease-soft) 1300ms 1;
+}
+@keyframes cr-scan {
+  0%   { opacity: 0.9; transform: translateY(0); }
+  95%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(840px); }
+}
+
+/* 角标 */
+.cr-bracket {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--text-2);
+  opacity: 0;
+  animation: fade-in 400ms var(--ease-quart) 1100ms both;
+}
+.cr-b-tl { top: 18px; left: 18px; border-right: 0; border-bottom: 0; }
+.cr-b-tr { top: 18px; right: 18px; border-left: 0; border-bottom: 0; }
+.cr-b-bl { bottom: 18px; left: 18px; border-right: 0; border-top: 0; }
+.cr-b-br { bottom: 18px; right: 18px; border-left: 0; border-top: 0; }
+
+.cr-chamber-hud {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-2);
+  opacity: 0;
+  animation: fade-in 400ms var(--ease-quart) 1400ms both;
+}
+.cr-hud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+.cr-chamber-cap {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--text-2);
+  opacity: 0;
+  animation: fade-in 400ms var(--ease-quart) 1700ms both;
+}
+
+/* ═══ Scene B · 受控条件 ═══ */
+
+.cr-cond-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.cr-cond-rule {
+  margin-top: 22px;
+}
+.cr-cond-body {
+  flex: 1;
+  min-height: 0;
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 560px 1fr;
+  gap: 90px;
+  align-items: stretch;
+}
+.cr-cond-chamber {
+  min-height: 0;
+  display: flex;
+}
+.cr-cond-chamber .cr-chamber {
+  animation-delay: 0ms;
+  animation-duration: 600ms;
+  flex: 1;
+}
+.cr-cond-chamber .cr-chamber-scan,
+.cr-cond-chamber .cr-chamber-cap {
+  display: none;
+}
+
+.cr-cond-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 54px;
+}
+.cr-cond-row {
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+  animation: cr-press-in 560ms var(--ease-expo) both;
+}
+@keyframes cr-press-in {
+  from { opacity: 0; transform: translateY(-34px); }
+  62%  { opacity: 1; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.cr-cond-num {
+  font-size: 66px;
+  color: var(--text-faint);
+}
+.cr-cond-main {
+  flex: 1;
+}
+.cr-cond-title {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 58px;
+  line-height: 1.1;
+  color: var(--text);
+}
+.cr-cond-meta {
+  margin-top: 10px;
+}
+.cr-cond-track {
+  margin-top: 18px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.cr-cond-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 16px var(--accent-glow);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: cr-fill 800ms var(--ease-expo) both;
+}
+@keyframes cr-fill {
+  to { transform: scaleX(1); }
+}
+
+/* ═══ Scene C · 实验室 vs 家 ═══ */
+
+.cr-gap {
+  justify-content: center;
+  gap: 64px;
+}
+.cr-gap-verdict {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 44px;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 92px;
+  line-height: 1.1;
+  color: var(--text);
+}
+.cr-gap-neq {
+  font-family: var(--font-display-en);
+  font-size: 120px;
+  color: var(--accent);
+  text-shadow: 0 0 60px var(--accent-soft);
+  animation-name: cr-neq-in;
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-expo);
+}
+@keyframes cr-neq-in {
+  from { opacity: 0; transform: scale(2.2); }
+  70%  { opacity: 1; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.cr-gap-stage {
+  display: grid;
+  grid-template-columns: 480px 1fr 480px;
+  gap: 40px;
+  align-items: center;
+}
+.cr-gap-lab {
+  position: relative;
+  height: 400px;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+.cr-gap-lab-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.85) brightness(0.6);
+}
+.cr-gap-tag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+/* 丈量线 */
+.cr-gap-measure {
+  position: relative;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cr-gap-line {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 50%;
+  height: 0;
+  border-top: 3px dashed var(--text-faint);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: cr-measure 1100ms var(--ease-expo) 900ms both;
+}
+@keyframes cr-measure {
+  to { transform: scaleX(1); }
+}
+.cr-gap-line::before,
+.cr-gap-line::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  width: 3px;
+  height: 26px;
+  background: var(--text-faint);
+}
+.cr-gap-line::before { left: 0; }
+.cr-gap-line::after { right: 0; }
+.cr-gap-dist {
+  position: relative;
+  padding: 8px 18px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--accent);
+  font-size: 15px;
+  opacity: 0;
+  animation: fade-in 400ms var(--ease-quart) 1900ms both;
+}
+
+/* 家（线稿自绘） */
+.cr-gap-home {
+  position: relative;
+  height: 400px;
+  border-radius: var(--r-card);
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cr-home-svg {
+  width: 82%;
+  height: auto;
+}
+.cr-home-stroke {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: cr-home-draw 900ms var(--ease-soft) 700ms forwards;
+}
+.cr-home-s2 { animation-delay: 1000ms; }
+.cr-home-s3 { animation-delay: 1350ms; stroke: var(--text-mute); }
+.cr-home-s4 { animation-delay: 1550ms; stroke: var(--text-mute); }
+.cr-home-s5 { animation-delay: 1200ms; stroke: var(--text-mute); }
+@keyframes cr-home-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.cr-gap-note {
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text-mute);
+}

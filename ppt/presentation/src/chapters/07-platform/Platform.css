@@ -1,0 +1,351 @@
+/* Chapter 07 · platform — prefix .pf- */
+
+.pf-scene {
+  justify-content: flex-start;
+}
+
+.pf-rise {
+  animation: rise-in 600ms var(--ease-quart) both;
+}
+
+.pf-photo-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 44px 20px 20px;
+  text-align: center;
+  color: var(--text);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent);
+}
+
+/* ═══ Scene A · 用户侧 ═══ */
+
+.pf-user {
+  flex-direction: row;
+  align-items: center;
+  gap: 96px;
+}
+.pf-user-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.pf-user-h {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 92px;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.pf-user-em {
+  font-size: 148px;
+  color: var(--accent);
+  text-shadow: 0 0 80px var(--accent-soft);
+}
+.pf-user-note {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-mute);
+}
+.pf-user-photo {
+  position: relative;
+  flex: 0 0 780px;
+  height: 100%;
+  max-height: 840px;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  animation: pf-photo-in 1000ms var(--ease-expo) 300ms both;
+}
+@keyframes pf-photo-in {
+  from { opacity: 0; clip-path: inset(0 0 0 100%); }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+.pf-user-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ═══ Scene B · 双价值 ═══ */
+
+.pf-dual-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.pf-dual-rule {
+  margin-top: 22px;
+}
+.pf-dual-body {
+  flex: 1;
+  min-height: 0;
+  margin-top: 52px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 48px;
+}
+.pf-dual-card {
+  border-radius: var(--r-card);
+  padding: 60px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.pf-dual-user {
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  animation: rise-in 560ms var(--ease-quart) both;
+}
+.pf-dual-industry {
+  background: var(--accent);
+  box-shadow: 0 0 110px var(--accent-soft), var(--card-shadow);
+  animation: pf-industry-in 640ms var(--ease-expo) 1300ms both;
+}
+@keyframes pf-industry-in {
+  from { opacity: 0; transform: translateY(56px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pf-dual-tag {
+  font-size: 15px;
+}
+.pf-dual-industry .pf-dual-tag {
+  color: var(--surface);
+  opacity: 0.7;
+}
+.pf-dual-title {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 92px;
+  line-height: 1.12;
+  color: var(--text);
+}
+.pf-dual-industry .pf-dual-title {
+  color: var(--surface);
+}
+.pf-dual-sub {
+  margin-top: auto;
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-mute);
+}
+.pf-dual-industry .pf-dual-sub {
+  color: var(--surface);
+  opacity: 0.78;
+}
+
+/* ═══ Scene C · 实验室 → 真实生活 ═══ */
+
+.pf-path-head .kicker {
+  color: var(--accent);
+}
+.pf-path-h {
+  margin: 20px 0 0;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 68px;
+  line-height: 1.12;
+  color: var(--text);
+}
+.pf-path-em {
+  color: var(--accent);
+  text-shadow: 0 0 60px var(--accent-soft);
+}
+.pf-path-body {
+  flex: 1;
+  min-height: 0;
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 370px;
+  gap: 80px;
+  align-items: stretch;
+}
+.pf-path-left {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.pf-path-svg {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+.pf-svg-stroke {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: fade-in 500ms var(--ease-quart) 200ms both;
+}
+.pf-svg-label {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  fill: var(--text-mute);
+  opacity: 0;
+  animation: fade-in 400ms var(--ease-quart) 500ms both;
+}
+.pf-svg-route {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pf-route 1100ms var(--ease-expo) 700ms forwards;
+  filter: drop-shadow(0 0 12px var(--accent-glow));
+}
+@keyframes pf-route {
+  to { stroke-dashoffset: 0; }
+}
+.pf-svg-home path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pf-svg-home {
+  opacity: 0;
+  animation: pf-home-pop 420ms var(--ease-expo) both;
+}
+@keyframes pf-home-pop {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.pf-svg-label-homes {
+  fill: var(--accent);
+  animation-delay: 2400ms;
+}
+.pf-path-chips {
+  display: flex;
+  gap: 26px;
+  margin-top: 6px;
+}
+.pf-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 16px 30px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 34px;
+  color: var(--text);
+  animation: pf-chip-in 420ms var(--ease-expo) both;
+}
+@keyframes pf-chip-in {
+  from { opacity: 0; transform: scale(0.8); }
+  60%  { opacity: 1; transform: scale(1.05); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.pf-chip-sub {
+  font-size: 13px;
+}
+
+/* 实机视频（竖幅） */
+.pf-path-video {
+  position: relative;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--rule);
+  animation: pf-photo-in 900ms var(--ease-expo) 400ms both;
+}
+.pf-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ═══ Scene D · 终幕 ═══ */
+
+.pf-final {
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  text-align: center;
+}
+.pf-final-svg {
+  width: 560px;
+}
+.pf-floor {
+  stroke: var(--rule);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pf-draw 800ms var(--ease-soft) 200ms forwards;
+}
+.pf-sprout {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pf-draw 900ms var(--ease-expo) 900ms forwards;
+}
+@keyframes pf-draw {
+  to { stroke-dashoffset: 0; }
+}
+.pf-leaf {
+  fill: var(--accent);
+  opacity: 0;
+  animation: pf-leaf-in 500ms var(--ease-expo) both;
+}
+.pf-leaf-l { animation-delay: 1500ms; transform-origin: 349px 150px; }
+.pf-leaf-r { animation-delay: 1750ms; transform-origin: 351px 128px; }
+@keyframes pf-leaf-in {
+  from { opacity: 0; transform: scale(0.4); }
+  to   { opacity: 0.9; transform: scale(1); }
+}
+.pf-bud {
+  fill: var(--accent);
+  opacity: 0;
+  animation: fade-in 350ms var(--ease-quart) 1900ms both;
+  filter: drop-shadow(0 0 18px var(--accent-glow));
+}
+.pf-bud-halo {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  opacity: 0;
+  transform-origin: 350px 104px;
+  animation: pulse-halo 1600ms var(--ease-soft) 2100ms 2;
+}
+.pf-final-h {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 96px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.pf-final-em {
+  color: var(--accent);
+  text-shadow: 0 0 70px var(--accent-soft);
+}
+.pf-final-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.pf-final-logo {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 34px;
+  color: var(--text-2);
+}

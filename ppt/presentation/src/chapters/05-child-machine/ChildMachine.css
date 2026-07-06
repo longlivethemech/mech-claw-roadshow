@@ -1,0 +1,441 @@
+/* Chapter 05 · child-machine — prefix .cm- */
+
+.cm-scene {
+  justify-content: flex-start;
+}
+
+.cm-rise {
+  animation: rise-in 600ms var(--ease-quart) both;
+}
+
+/* ═══ Scene A · 1950 图灵 ═══ */
+
+.cm-turing {
+  flex-direction: row;
+  align-items: center;
+  gap: 100px;
+}
+.cm-turing-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.cm-year {
+  font-size: 240px;
+  color: var(--accent);
+  text-shadow: 0 0 90px var(--accent-soft);
+}
+.cm-turing-h {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 72px;
+  line-height: 1.15;
+  color: var(--text);
+}
+.cm-turing-em {
+  font-family: var(--font-display-en);
+  letter-spacing: -0.01em;
+}
+.cm-turing-note {
+  font-family: var(--font-body);
+  font-size: 26px;
+  line-height: 1.6;
+  color: var(--text-mute);
+  max-width: 720px;
+}
+
+/* 底部时间线 */
+.cm-timeline {
+  position: relative;
+  margin-top: 30px;
+  height: 70px;
+}
+.cm-tl-line {
+  position: absolute;
+  left: 0;
+  right: 60px;
+  top: 12px;
+  height: 3px;
+  background: var(--rule);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: cm-tl-grow 1200ms var(--ease-expo) 1600ms both;
+}
+@keyframes cm-tl-grow {
+  to { transform: scaleX(1); }
+}
+.cm-tl-tick {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  animation: fade-in 400ms var(--ease-quart) both;
+}
+.cm-tl-tick::before {
+  content: "";
+  width: 3px;
+  height: 26px;
+  background: var(--text-2);
+}
+.cm-tl-t1 {
+  left: 0;
+  animation-delay: 1800ms;
+}
+.cm-tl-t2 {
+  right: 60px;
+  align-items: flex-end;
+  animation-delay: 2500ms;
+}
+.cm-tl-t2::before {
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+.cm-tl-t2 .label-mono {
+  color: var(--accent);
+}
+
+/* 图灵档案照 */
+.cm-portrait {
+  position: relative;
+  flex: 0 0 480px;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  animation: cm-photo-in 1000ms var(--ease-expo) 400ms both;
+}
+@keyframes cm-photo-in {
+  from { opacity: 0; clip-path: inset(100% 0 0 0); }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+.cm-portrait-img {
+  width: 100%;
+  filter: grayscale(1) contrast(1.02);
+}
+.cm-portrait-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 44px 20px 20px;
+  text-align: center;
+  color: var(--text);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent);
+}
+
+/* ═══ Scene B · 不必成人出厂 ═══ */
+
+.cm-grow-h {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 84px;
+  line-height: 1.1;
+  color: var(--text);
+}
+.cm-grow-em {
+  color: var(--accent);
+  text-shadow: 0 0 60px var(--accent-soft);
+}
+.cm-grow-body {
+  flex: 1;
+  min-height: 0;
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: 430px 1fr;
+  gap: 90px;
+  align-items: center;
+}
+.cm-adult {
+  display: flex;
+}
+.cm-adult-box {
+  flex: 1;
+  padding: 60px 44px;
+  border: 2px dashed var(--text-faint);
+  border-radius: var(--r-card);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+  text-align: center;
+}
+.cm-adult-label {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 58px;
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-thickness: 5px;
+  text-decoration-color: var(--text-mute);
+}
+.cm-grow-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cm-grow-svg {
+  width: 100%;
+}
+.cm-grow-curve {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: cm-draw 2100ms var(--ease-soft) 900ms forwards;
+  filter: drop-shadow(0 0 12px var(--accent-glow));
+}
+@keyframes cm-draw {
+  to { stroke-dashoffset: 0; }
+}
+.cm-grow-node {
+  opacity: 0;
+  animation: fade-in 350ms var(--ease-quart) both;
+}
+.cm-grow-dot {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 5;
+}
+.cm-grow-label {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 38px;
+  fill: var(--text);
+}
+.cm-grow-tag {
+  text-align: right;
+  color: var(--accent);
+  font-size: 16px;
+}
+
+/* ═══ Scene C · 角色转换 ═══ */
+
+.cm-role {
+  justify-content: center;
+  gap: 60px;
+}
+.cm-role-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+}
+.cm-role-lead {
+  font-family: var(--font-body);
+  font-size: 40px;
+  color: var(--text-2);
+}
+.cm-role-swap {
+  display: flex;
+  align-items: baseline;
+  gap: 56px;
+}
+.cm-role-old {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 120px;
+  color: var(--text-faint);
+  animation: cm-old-out 900ms var(--ease-soft) 700ms both;
+}
+@keyframes cm-old-out {
+  from {
+    opacity: 0;
+    color: var(--text);
+    transform: translateY(20px);
+  }
+  40% {
+    opacity: 1;
+    color: var(--text);
+    transform: translateY(0);
+  }
+  to {
+    opacity: 1;
+    color: var(--text-faint);
+    transform: translateY(0);
+  }
+}
+.cm-role-arrow {
+  font-family: var(--font-display-en);
+  font-size: 90px;
+  color: var(--accent);
+  opacity: 0;
+  animation: fade-in 350ms var(--ease-quart) 1500ms both;
+}
+.cm-role-new {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 168px;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 0 0 80px var(--accent-soft);
+  animation: cm-new-in 620ms var(--ease-expo) 1750ms both;
+}
+@keyframes cm-new-in {
+  from { opacity: 0; transform: translateY(60px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.cm-role-note {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-mute);
+}
+
+/* ═══ Scene D · 可教学片段 ═══ */
+
+.cm-teach-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.cm-teach-rule {
+  margin-top: 22px;
+}
+.cm-bubbles {
+  flex: 1;
+  min-height: 0;
+  margin-top: 52px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 44px;
+  align-items: center;
+}
+.cm-bubble-slot {
+  min-height: 320px;
+  display: flex;
+  align-items: stretch;
+}
+.cm-bubble {
+  position: relative;
+  flex: 1;
+  padding: 52px 44px 44px;
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  animation: cm-bubble-in 480ms var(--ease-expo) both;
+  transition:
+    border-color 500ms var(--ease-soft),
+    box-shadow 500ms var(--ease-soft),
+    opacity 500ms var(--ease-soft);
+}
+/* 对话尾巴 */
+.cm-bubble::after {
+  content: "";
+  position: absolute;
+  left: 56px;
+  bottom: -16px;
+  width: 32px;
+  height: 32px;
+  background: inherit;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  transform: rotate(45deg) skew(12deg, 12deg);
+  border-radius: 4px;
+}
+@keyframes cm-bubble-in {
+  from { opacity: 0; transform: translateY(50px) scale(0.94); }
+  60%  { opacity: 1; transform: translateY(-6px) scale(1.01); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.cm-bubble.is-latest {
+  border-color: var(--accent);
+  box-shadow: 0 0 70px var(--accent-soft), var(--card-shadow);
+}
+.cm-bubble.is-past {
+  opacity: 0.5;
+}
+.cm-bubble.is-upgraded {
+  opacity: 1;
+  border-color: var(--accent);
+  box-shadow: 0 0 40px var(--accent-soft);
+}
+.cm-bubble-say {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 56px;
+  line-height: 1.25;
+  color: var(--text);
+}
+.cm-bubble-once {
+  display: block;
+  font-size: 24px;
+  font-weight: 400;
+  font-family: var(--font-body);
+  color: var(--text-mute);
+  margin-bottom: 14px;
+}
+.cm-bubble.is-latest .cm-bubble-say {
+  color: var(--accent);
+}
+.cm-bubble.is-upgraded .cm-bubble-say {
+  color: var(--text);
+}
+.cm-bubble-note {
+  font-size: 14px;
+}
+.cm-bubble.is-upgraded .cm-bubble-note {
+  color: var(--accent);
+}
+
+/* 底部：计数 / 升格 */
+.cm-teach-floor {
+  margin-top: 40px;
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cm-teach-hint {
+  font-size: 16px;
+  letter-spacing: 0.4em;
+}
+.cm-upgrade {
+  display: flex;
+  align-items: baseline;
+  gap: 40px;
+  animation: rise-in 550ms var(--ease-quart) 400ms both;
+}
+.cm-upgrade-old {
+  position: relative;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 52px;
+  color: var(--text-mute);
+}
+.cm-upgrade-strike {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 52%;
+  height: 6px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: cm-strike 420ms var(--ease-expo) 900ms both;
+}
+@keyframes cm-strike {
+  to { transform: scaleX(1); }
+}
+.cm-upgrade-arrow {
+  font-family: var(--font-display-en);
+  font-size: 48px;
+  color: var(--accent);
+  opacity: 0;
+  animation: fade-in 300ms var(--ease-quart) 1350ms both;
+}
+.cm-upgrade-new {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 80px;
+  color: var(--accent);
+  text-shadow: 0 0 60px var(--accent-soft);
+  animation: cm-new-in 520ms var(--ease-expo) 1500ms both;
+}

@@ -1,0 +1,338 @@
+/* Chapter 04 · new-path — prefix .np- */
+
+.np-scene {
+  justify-content: flex-start;
+}
+
+.np-rise {
+  animation: rise-in 560ms var(--ease-quart) both;
+}
+
+/* ═══ Scene A · 品牌登场 + 岔路 ═══ */
+
+.np-open {
+  justify-content: space-between;
+}
+.np-open-head {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.np-open-h {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 36px;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  line-height: 1.08;
+  color: var(--text);
+}
+.np-brand {
+  font-size: 168px;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+  text-shadow: 0 0 80px var(--accent-soft);
+}
+.np-open-line {
+  font-size: 84px;
+  letter-spacing: -0.02em;
+}
+.np-open-sub {
+  font-size: 16px;
+  letter-spacing: 0.32em;
+}
+
+.np-fork {
+  height: 320px;
+}
+.np-fork-svg {
+  width: 100%;
+  height: 100%;
+}
+.np-fork-old {
+  stroke: var(--text-faint);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: np-draw 700ms var(--ease-soft) 200ms forwards;
+}
+.np-fork-wall {
+  fill: var(--surface-3);
+  stroke: var(--text-faint);
+  stroke-width: 2;
+  opacity: 0;
+  animation: fade-in 300ms var(--ease-quart) 800ms forwards;
+}
+.np-fork-old-label,
+.np-fork-new-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  fill: var(--text-mute);
+  opacity: 0;
+  animation: fade-in 350ms var(--ease-quart) 950ms forwards;
+}
+.np-fork-new {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: np-draw 1000ms var(--ease-expo) 1000ms forwards;
+  filter: drop-shadow(0 0 14px var(--accent-glow));
+}
+.np-fork-new-label {
+  fill: var(--accent);
+  animation-delay: 1750ms;
+}
+.np-fork-dot {
+  fill: var(--accent);
+  opacity: 0;
+  animation: fade-in 250ms var(--ease-quart) 1000ms forwards;
+}
+@keyframes np-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ═══ Scene B · 否定式立场 ═══ */
+
+.np-deny {
+  justify-content: center;
+  gap: 70px;
+}
+.np-deny-list {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+.np-deny-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: rise-in 560ms var(--ease-quart) both;
+}
+.np-deny-tag {
+  font-size: 17px;
+  color: var(--accent);
+  letter-spacing: 0.32em;
+}
+.np-deny-text {
+  position: relative;
+  align-self: flex-start;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 84px;
+  line-height: 1.14;
+  color: var(--text);
+}
+/* 划线 */
+.np-deny-strike {
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: 54%;
+  height: 8px;
+  background: var(--accent);
+  box-shadow: 0 0 18px var(--accent-glow);
+  transform: scaleX(0) rotate(-1.2deg);
+  transform-origin: left;
+  animation: np-strike 520ms var(--ease-expo) both;
+}
+@keyframes np-strike {
+  to { transform: scaleX(1) rotate(-1.2deg); }
+}
+.np-deny-sub {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-mute);
+  opacity: 0;
+  animation: fade-in 450ms var(--ease-quart) both;
+}
+/* 划掉之后整块变灰 */
+.np-deny-card .np-deny-text {
+  transition: color 500ms var(--ease-soft);
+}
+
+/* ═══ Scene C · 四属性 + 产品照 ═══ */
+
+.np-traits-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.np-traits-rule {
+  margin-top: 22px;
+}
+.np-traits-body {
+  flex: 1;
+  min-height: 0;
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr 560px;
+  gap: 70px;
+}
+.np-photo {
+  position: relative;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  animation: np-photo-in 900ms var(--ease-expo) 150ms both;
+}
+@keyframes np-photo-in {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+.np-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-photo-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40px 28px 22px;
+  text-align: center;
+  color: var(--text);
+  font-size: 15px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent);
+}
+.np-trait-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 34px;
+}
+.np-trait {
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  padding: 34px 32px;
+  display: flex;
+  flex-direction: column;
+  animation: np-trait-on 480ms var(--ease-expo) both;
+}
+@keyframes np-trait-on {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+    background: var(--surface-2);
+  }
+  45% {
+    opacity: 1;
+    background: var(--accent);
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    background: var(--surface-2);
+    transform: scale(1);
+  }
+}
+.np-trait-num {
+  font-size: 44px;
+  color: var(--accent);
+}
+.np-trait-title {
+  margin-top: 18px;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 52px;
+  line-height: 1;
+  color: var(--text);
+}
+.np-trait-sub {
+  margin-top: 12px;
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+/* ═══ Scene D · 金句：家 ═══ */
+
+.np-home {
+  flex-direction: row;
+  align-items: center;
+  gap: 90px;
+}
+.np-home-viz {
+  flex: 0 0 560px;
+}
+.np-home-svg {
+  width: 100%;
+}
+.np-home-stroke {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: np-draw 1100ms var(--ease-soft) 250ms forwards;
+}
+.np-home-core {
+  fill: var(--accent);
+  opacity: 0;
+  animation: fade-in 400ms var(--ease-quart) 1450ms forwards;
+  filter: drop-shadow(0 0 16px var(--accent-glow));
+}
+.np-home-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  opacity: 0;
+  transform-origin: 280px 300px;
+  animation: pulse-halo 1500ms var(--ease-soft) 2;
+}
+.np-hr-1 { animation-delay: 1700ms; }
+.np-hr-2 { animation-delay: 2400ms; }
+
+.np-home-copy {
+  flex: 1;
+}
+.np-home-l1 {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 64px;
+  line-height: 1.3;
+  color: var(--text-2);
+}
+.np-home-strike {
+  position: relative;
+  display: inline-block;
+  padding: 0 6px;
+  color: var(--text);
+}
+.np-home-strike-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 6px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: np-strike-flat 420ms var(--ease-expo) 1200ms both;
+}
+@keyframes np-strike-flat {
+  to { transform: scaleX(1); }
+}
+.np-home-l2 {
+  margin: 34px 0 0;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 88px;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.np-home-em {
+  color: var(--accent);
+  text-shadow: 0 0 60px var(--accent-soft);
+}
