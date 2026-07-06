@@ -1,22 +1,16 @@
 import type { ChapterDef } from "./types";
-import Coldopen from "../chapters/01-coldopen/Coldopen";
-import { narrations as coldopenNarrations } from "../chapters/01-coldopen/narrations";
-import ChildMachine from "../chapters/02-child-machine/ChildMachine";
-import { narrations as childMachineNarrations } from "../chapters/02-child-machine/narrations";
-import DigimonStructure from "../chapters/03-digimon-structure/DigimonStructure";
-import { narrations as digimonStructureNarrations } from "../chapters/03-digimon-structure/narrations";
-import ProductDefinition from "../chapters/04-product-definition/ProductDefinition";
-import { narrations as productDefinitionNarrations } from "../chapters/04-product-definition/narrations";
-import FirstUsers from "../chapters/05-first-users/FirstUsers";
-import { narrations as firstUsersNarrations } from "../chapters/05-first-users/narrations";
-import MarketLandscape from "../chapters/06-market-landscape/MarketLandscape";
-import { narrations as marketLandscapeNarrations } from "../chapters/06-market-landscape/narrations";
-import ThreeForms from "../chapters/06-three-forms/ThreeForms";
-import { narrations as threeFormsNarrations } from "../chapters/06-three-forms/narrations";
-import WhyNowV2 from "../chapters/07-why-now-v2/WhyNowV2";
-import { narrations as whyNowV2Narrations } from "../chapters/07-why-now-v2/narrations";
-import NorthstarV2 from "../chapters/08-northstar-v2/NorthstarV2";
-import { narrations as northstarV2Narrations } from "../chapters/08-northstar-v2/narrations";
+import CostDataTrap from "../chapters/01-cost-data-trap/CostDataTrap";
+import { narrations as costDataTrapNarrations } from "../chapters/01-cost-data-trap/narrations";
+import DailyEntry from "../chapters/02-daily-entry/DailyEntry";
+import { narrations as dailyEntryNarrations } from "../chapters/02-daily-entry/narrations";
+import ChildMachineV3 from "../chapters/03-child-machine-v3/ChildMachineV3";
+import { narrations as childMachineV3Narrations } from "../chapters/03-child-machine-v3/narrations";
+import ThreeBodiesV3 from "../chapters/04-three-bodies-v3/ThreeBodiesV3";
+import { narrations as threeBodiesV3Narrations } from "../chapters/04-three-bodies-v3/narrations";
+import LearnWithYou from "../chapters/05-learn-with-you/LearnWithYou";
+import { narrations as learnWithYouNarrations } from "../chapters/05-learn-with-you/narrations";
+import PlatformClose from "../chapters/06-platform-close/PlatformClose";
+import { narrations as platformCloseNarrations } from "../chapters/06-platform-close/narrations";
 
 /**
  * Order = order of presentation.
@@ -31,57 +25,39 @@ import { narrations as northstarV2Narrations } from "../chapters/08-northstar-v2
  */
 export const CHAPTERS: ChapterDef[] = [
   {
-    id: "coldopen",
-    title: "开场·能力代管",
-    narrations: coldopenNarrations,
-    Component: Coldopen,
+    id: "cost-data-trap",
+    title: "成本 / 数据困局",
+    narrations: costDataTrapNarrations,
+    Component: CostDataTrap,
   },
   {
-    id: "child-machine",
+    id: "daily-entry",
+    title: "低成本身体进入日常",
+    narrations: dailyEntryNarrations,
+    Component: DailyEntry,
+  },
+  {
+    id: "child-machine-v3",
     title: "Child Machine",
-    narrations: childMachineNarrations,
-    Component: ChildMachine,
+    narrations: childMachineV3Narrations,
+    Component: ChildMachineV3,
   },
   {
-    id: "digimon-structure",
-    title: "共同经历",
-    narrations: digimonStructureNarrations,
-    Component: DigimonStructure,
+    id: "three-bodies-v3",
+    title: "三端共存的身体",
+    narrations: threeBodiesV3Narrations,
+    Component: ThreeBodiesV3,
   },
   {
-    id: "product-definition",
-    title: "产品定义",
-    narrations: productDefinitionNarrations,
-    Component: ProductDefinition,
+    id: "learn-with-you",
+    title: "成长为世界经验",
+    narrations: learnWithYouNarrations,
+    Component: LearnWithYou,
   },
   {
-    id: "first-users",
-    title: "第一批用户",
-    narrations: firstUsersNarrations,
-    Component: FirstUsers,
-  },
-  {
-    id: "market-landscape",
-    title: "市场参照",
-    narrations: marketLandscapeNarrations,
-    Component: MarketLandscape,
-  },
-  {
-    id: "three-forms",
-    title: "三端一体",
-    narrations: threeFormsNarrations,
-    Component: ThreeForms,
-  },
-  {
-    id: "why-now-v2",
-    title: "为什么现在",
-    narrations: whyNowV2Narrations,
-    Component: WhyNowV2,
-  },
-  {
-    id: "northstar-v2",
-    title: "北极星",
-    narrations: northstarV2Narrations,
-    Component: NorthstarV2,
+    id: "platform-close",
+    title: "低成本持续学习平台",
+    narrations: platformCloseNarrations,
+    Component: PlatformClose,
   },
 ];

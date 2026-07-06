@@ -1,0 +1,306 @@
+.lwy-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  letter-spacing: 0;
+}
+
+.lwy-root * {
+  letter-spacing: 0;
+}
+
+.lwy-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--rule) 52%, var(--surface) 48%) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--rule) 52%, var(--surface) 48%) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+.lwy-scene {
+  position: absolute;
+  inset: 0;
+  padding: 92px 116px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lwy-kicker {
+  margin-bottom: 24px;
+  color: var(--text-mute);
+  font-size: 20px;
+  text-transform: uppercase;
+}
+
+.lwy-chat,
+.lwy-limits,
+.lwy-final {
+  align-items: center;
+  text-align: center;
+}
+
+.lwy-title,
+.lwy-space-title,
+.lwy-limits-title,
+.lwy-final-title {
+  color: var(--text);
+  font-size: 90px;
+  line-height: 1.1;
+}
+
+.lwy-chat-world-wrap {
+  margin-top: 46px;
+  width: 1320px;
+  height: 380px;
+}
+
+.lwy-chat-world {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 0.95fr 180px 1.05fr;
+  align-items: center;
+  gap: 28px;
+}
+
+.lwy-chat-stack,
+.lwy-world-stack {
+  position: relative;
+  height: 100%;
+  border: 2px solid var(--rule);
+  background: color-mix(in srgb, var(--surface-2) 74%, var(--surface) 26%);
+  box-shadow: var(--card-shadow);
+}
+
+.lwy-chat-stack span {
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  height: 62px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  color: var(--text-2);
+  font-size: 24px;
+}
+
+.lwy-chat-stack span:nth-child(1) { top: 68px; }
+.lwy-chat-stack span:nth-child(2) { top: 158px; opacity: 0.68; }
+.lwy-chat-stack span:nth-child(3) { top: 248px; opacity: 0.42; }
+
+.lwy-arrow {
+  color: var(--accent);
+  font-size: 36px;
+  font-weight: 900;
+}
+
+.lwy-world-stack {
+  overflow: hidden;
+}
+
+.lwy-world-chip {
+  position: absolute;
+  width: 138px;
+  height: 84px;
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--surface) 78%, var(--accent) 22%);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.lwy-world-chip-0 { left: 76px; top: 74px; }
+.lwy-world-chip-1 { left: 246px; top: 150px; }
+.lwy-world-chip-2 { right: 86px; top: 72px; }
+.lwy-world-chip-3 { left: 138px; bottom: 60px; }
+.lwy-world-chip-4 { right: 160px; bottom: 72px; }
+
+.lwy-space {
+  display: grid;
+  grid-template-columns: 0.76fr 1.24fr;
+  align-items: center;
+  gap: 66px;
+}
+
+.lwy-space-wrap {
+  height: 560px;
+  border: 2px solid var(--rule);
+  background: color-mix(in srgb, var(--surface-2) 72%, var(--surface) 28%);
+  box-shadow: var(--card-shadow);
+}
+
+.lwy-space-map {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background-image:
+    linear-gradient(to right, var(--rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+  background-size: 78px 78px;
+}
+
+.lwy-room {
+  position: absolute;
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--surface) 84%, var(--accent) 16%);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  font-size: 28px;
+}
+
+.lwy-room-desk { left: 82px; top: 76px; width: 220px; height: 120px; }
+.lwy-room-door { right: 80px; top: 70px; width: 160px; height: 120px; }
+.lwy-room-charge { right: 176px; bottom: 62px; width: 180px; height: 92px; }
+
+.lwy-obstacle {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  border: 2px solid var(--text-mute);
+  background: var(--surface);
+}
+
+.lwy-obstacle-a { left: 416px; top: 230px; }
+.lwy-obstacle-b { right: 370px; top: 146px; }
+
+.lwy-space-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lwy-space-map svg path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 1300;
+  stroke-dashoffset: 1300;
+  animation: lwy-path-draw 1.4s var(--ease-soft) forwards;
+}
+
+@keyframes lwy-path-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.lwy-robot-dot {
+  position: absolute;
+  left: 988px;
+  top: 104px;
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 28px var(--accent-soft);
+}
+
+.lwy-map-label {
+  position: absolute;
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 21px;
+}
+
+.lwy-map-label-a { left: 120px; bottom: 78px; }
+.lwy-map-label-b { right: 108px; top: 226px; }
+
+.lwy-task-board {
+  margin-top: 42px;
+  width: 1320px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.lwy-task {
+  min-height: 310px;
+  padding: 40px;
+  border: 2px solid var(--rule);
+  background: color-mix(in srgb, var(--surface-2) 74%, var(--surface) 26%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  text-align: left;
+  box-shadow: var(--card-shadow);
+}
+
+.lwy-task-index {
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.lwy-task strong {
+  color: var(--text);
+  font-size: 50px;
+}
+
+.lwy-task em {
+  color: var(--text-2);
+  font-size: 25px;
+  line-height: 1.35;
+  font-style: normal;
+}
+
+.lwy-growth-wrap {
+  margin-top: 52px;
+  width: 1180px;
+  height: 320px;
+}
+
+.lwy-growth-trace {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.lwy-trace-line {
+  position: absolute;
+  left: 92px;
+  right: 92px;
+  top: 50%;
+  border-top: 6px solid var(--accent);
+  transform: translateY(-50%);
+}
+
+.lwy-trace-point {
+  position: absolute;
+  top: 50%;
+  width: 250px;
+  min-height: 142px;
+  transform: translateY(-50%);
+  border: 2px solid var(--rule);
+  background: var(--surface-2);
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: 22px;
+  text-align: left;
+  box-shadow: var(--card-shadow);
+}
+
+.lwy-trace-point-a { left: 0; }
+.lwy-trace-point-b { left: 465px; }
+.lwy-trace-point-c { right: 0; border-color: var(--accent); }
+
+.lwy-trace-point strong {
+  color: var(--accent);
+  font-size: 28px;
+}
+
+.lwy-trace-point span {
+  color: var(--text);
+  font-size: 24px;
+  line-height: 1.3;
+}

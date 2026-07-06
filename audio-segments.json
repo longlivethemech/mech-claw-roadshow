@@ -1,0 +1,194 @@
+[
+  {
+    "chapter": "cost-data-trap",
+    "step": 1,
+    "text": "今天的具身智能，卡在很现实的问题上：越想接近真实世界，就越贵、越慢、越难规模化。",
+    "audio": "cost-data-trap/1.mp3"
+  },
+  {
+    "chapter": "cost-data-trap",
+    "step": 2,
+    "text": "机器人本身贵，数据采集慢，训练周期长。这三件事叠在一起，决定了它很难规模化。",
+    "audio": "cost-data-trap/2.mp3"
+  },
+  {
+    "chapter": "cost-data-trap",
+    "step": 3,
+    "text": "机器一进真实空间，试错成本就会急剧变高：机器会摔，环境会变，人也可能受伤。",
+    "audio": "cost-data-trap/3.mp3"
+  },
+  {
+    "chapter": "cost-data-trap",
+    "step": 4,
+    "text": "这不是某家公司跑得慢，是这条路的成本结构还没打穿。",
+    "audio": "cost-data-trap/4.mp3"
+  },
+  {
+    "chapter": "cost-data-trap",
+    "step": 5,
+    "text": "所以很多具身智能，更像是在无尘房里调精密仪器。",
+    "audio": "cost-data-trap/5.mp3"
+  },
+  {
+    "chapter": "cost-data-trap",
+    "step": 6,
+    "text": "设备昂贵，环境受控，还要工程师长期调试。最后调出来的能力，往往离普通人的家和日常生活很远。",
+    "audio": "cost-data-trap/6.mp3"
+  },
+  {
+    "chapter": "cost-data-trap",
+    "step": 7,
+    "text": "成本和数据在这里互相锁死：贵，所以机器少；机器少，所以真实数据少；数据少，泛化能力上不去。",
+    "audio": "cost-data-trap/7.mp3"
+  },
+  {
+    "chapter": "cost-data-trap",
+    "step": 8,
+    "text": "数据稀缺不是偶然，是成本结构的结果。",
+    "audio": "cost-data-trap/8.mp3"
+  },
+  {
+    "chapter": "daily-entry",
+    "step": 1,
+    "text": "智械宝贝想换一条路。",
+    "audio": "daily-entry/1.mp3"
+  },
+  {
+    "chapter": "daily-entry",
+    "step": 2,
+    "text": "我们不从昂贵的大型机器人开始，也不假装一开始就解决所有现实世界问题。",
+    "audio": "daily-entry/2.mp3"
+  },
+  {
+    "chapter": "daily-entry",
+    "step": 3,
+    "text": "我们从小型、低成本、高频使用、可恢复的机器身体开始。",
+    "audio": "daily-entry/3.mp3"
+  },
+  {
+    "chapter": "daily-entry",
+    "step": 4,
+    "text": "把它放进普通人的日常生活。",
+    "audio": "daily-entry/4.mp3"
+  },
+  {
+    "chapter": "daily-entry",
+    "step": 5,
+    "text": "在这条路上，家不是展示场景。真实世界的学习，就发生在日常里。",
+    "audio": "daily-entry/5.mp3"
+  },
+  {
+    "chapter": "child-machine-v3",
+    "step": 1,
+    "text": "图灵在 1950 年提出 Child Machine，给了我们直接提示。",
+    "audio": "child-machine-v3/1.mp3"
+  },
+  {
+    "chapter": "child-machine-v3",
+    "step": 2,
+    "text": "智能不一定要成人出厂。",
+    "audio": "child-machine-v3/2.mp3"
+  },
+  {
+    "chapter": "child-machine-v3",
+    "step": 3,
+    "text": "先造出一台能学的机器，再用环境、反馈和时间把它带大。",
+    "audio": "child-machine-v3/3.mp3"
+  },
+  {
+    "chapter": "child-machine-v3",
+    "step": 4,
+    "text": "智械宝贝把这个思路带进具身智能时代：用户不是工程师，但可以是训练员。",
+    "audio": "child-machine-v3/4.mp3"
+  },
+  {
+    "chapter": "child-machine-v3",
+    "step": 5,
+    "text": "你教它别挡路、先充电、拿不动就求助，这些都不只是命令，而是它学习世界的片段。",
+    "audio": "child-machine-v3/5.mp3"
+  },
+  {
+    "chapter": "child-machine-v3",
+    "step": 6,
+    "text": "这就是把 Child Machine 带进具身智能时代。",
+    "audio": "child-machine-v3/6.mp3"
+  },
+  {
+    "chapter": "three-bodies-v3",
+    "step": 1,
+    "text": "它不是桌面 AI 加机器人外壳。",
+    "audio": "three-bodies-v3/1.mp3"
+  },
+  {
+    "chapter": "three-bodies-v3",
+    "step": 2,
+    "text": "智械宝贝从一开始就是三端共存。",
+    "audio": "three-bodies-v3/2.mp3"
+  },
+  {
+    "chapter": "three-bodies-v3",
+    "step": 3,
+    "text": "电脑里的数字身体，现实里的物理身体，以及支撑复杂能力的外部计算端。",
+    "audio": "three-bodies-v3/3.mp3"
+  },
+  {
+    "chapter": "three-bodies-v3",
+    "step": 4,
+    "text": "这几个入口连接的不是几套东西。",
+    "audio": "three-bodies-v3/4.mp3"
+  },
+  {
+    "chapter": "three-bodies-v3",
+    "step": 5,
+    "text": "这几个入口，连着同一个会积累经验的硅基伙伴。",
+    "audio": "three-bodies-v3/5.mp3"
+  },
+  {
+    "chapter": "learn-with-you",
+    "step": 1,
+    "text": "它积累的不是一串回复。",
+    "audio": "learn-with-you/1.mp3"
+  },
+  {
+    "chapter": "learn-with-you",
+    "step": 2,
+    "text": "而是理解空间。",
+    "audio": "learn-with-you/2.mp3"
+  },
+  {
+    "chapter": "learn-with-you",
+    "step": 3,
+    "text": "处理限制，怎么和人一起完成任务。",
+    "audio": "learn-with-you/3.mp3"
+  },
+  {
+    "chapter": "learn-with-you",
+    "step": 4,
+    "text": "对用户来说，它是和自己一起长大的硅基伙伴。",
+    "audio": "learn-with-you/4.mp3"
+  },
+  {
+    "chapter": "platform-close",
+    "step": 1,
+    "text": "对产业来说，它是面向具身智能的低成本持续学习平台。",
+    "audio": "platform-close/1.mp3"
+  },
+  {
+    "chapter": "platform-close",
+    "step": 2,
+    "text": "这条路走通后，具身智能就能从少数实验室走进真实生活。",
+    "audio": "platform-close/2.mp3"
+  },
+  {
+    "chapter": "platform-close",
+    "step": 3,
+    "text": "在高频、低成本、可恢复的互动里持续积累能力。",
+    "audio": "platform-close/3.mp3"
+  },
+  {
+    "chapter": "platform-close",
+    "step": 4,
+    "text": "生活不是背景，而是智能萌芽的地方。",
+    "audio": "platform-close/4.mp3"
+  }
+]

@@ -110,7 +110,7 @@ export default function ChildMachine({ step }: ChapterStepProps) {
             </Reveal>
           </div>
           <Reveal kind="blur" duration={840} delay={420} className="cm-misread-correct serif-cn">
-            是一个能被教育、能从生活中学习的主体。
+            是一个能被教会、能从生活中学习的主体。
           </Reveal>
         </section>
       </SceneFade>
