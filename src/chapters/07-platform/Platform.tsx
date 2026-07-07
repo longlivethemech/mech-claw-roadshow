@@ -5,48 +5,14 @@ import "./Platform.css";
  * Chapter 07 — platform · 低成本持续学习平台
  *
  * Scenes:
- *   A  step 0  用户侧价值：一起长大的硅基伙伴（真实生活画面）
- *   B  step 1  双价值并置：用户 / 产业
- *   C  step 2  路径展开：实验室 → 真实生活（含实机视频）
- *   D  step 3  终幕金句：智能萌芽的地方
+ *   A  step 0  双价值并置：用户 / 产业
+ *   B  step 1  路径展开：实验室 → 真实生活（含实机视频）
+ *   C  step 2  终幕金句：智能萌芽的地方
  */
 
 export default function Platform({ step }: ChapterStepProps) {
-  /* ─── Scene A · step 0 — 用户侧 ─── */
+  /* ─── Scene A · step 0 — 双价值 ─── */
   if (step === 0) {
-    return (
-      <div className="pf-scene scene-pad pf-user">
-        <div className="pf-user-copy">
-          <div className="kicker pf-rise">价值 · 对用户</div>
-          <h1 className="pf-user-h">
-            <span className="pf-rise" style={{ animationDelay: "260ms" }}>
-              和自己
-            </span>
-            <span className="pf-rise pf-user-em" style={{ animationDelay: "620ms" }}>
-              一起长大
-            </span>
-            <span className="pf-rise" style={{ animationDelay: "1000ms" }}>
-              的硅基伙伴。
-            </span>
-          </h1>
-          <div className="pf-user-note pf-rise" style={{ animationDelay: "1500ms" }}>
-            不是买回家就定型的电器 —— 它记得你教过它什么。
-          </div>
-        </div>
-        <div className="pf-user-photo">
-          <img
-            className="pf-user-img"
-            src={`${import.meta.env.BASE_URL}img/child-companion.png`}
-            alt="孩子与桌面机器伙伴对视"
-          />
-          <div className="pf-photo-cap label-mono">概念画面 · 一起长大</div>
-        </div>
-      </div>
-    );
-  }
-
-  /* ─── Scene B · step 1 — 双价值 ─── */
-  if (step === 1) {
     return (
       <div className="pf-scene scene-pad pf-dual">
         <div className="pf-dual-head">
@@ -72,8 +38,8 @@ export default function Platform({ step }: ChapterStepProps) {
     );
   }
 
-  /* ─── Scene C · step 2 — 实验室 → 真实生活 ─── */
-  if (step === 2) {
+  /* ─── Scene B · step 1 — 实验室 → 真实生活 ─── */
+  if (step === 1) {
     return (
       <div className="pf-scene scene-pad pf-path">
         <div className="pf-path-head">
@@ -146,7 +112,7 @@ export default function Platform({ step }: ChapterStepProps) {
     );
   }
 
-  /* ─── Scene D · step 3 — 终幕 ─── */
+  /* ─── Scene C · step 2 — 终幕 ─── */
   return (
     <div className="pf-scene scene-pad pf-final">
       <div className="pf-final-viz" aria-hidden="true">

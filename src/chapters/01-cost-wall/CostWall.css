@@ -379,6 +379,7 @@
 }
 .cw-stamp.is-set {
   opacity: 0.5;
+  animation: cw-stamp-in 340ms var(--ease-expo) both;
 }
 .cw-stamp-title {
   font-family: var(--font-display-cn);

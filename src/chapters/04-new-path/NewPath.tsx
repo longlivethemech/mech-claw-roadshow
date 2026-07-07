@@ -43,7 +43,7 @@ export default function NewPath({ step }: ChapterStepProps) {
               智械宝贝
             </span>
             <span className="np-rise np-open-line" style={{ animationDelay: "560ms" }}>
-              想换一条路。
+              换一条路。
             </span>
           </h1>
           <div className="np-rise np-open-sub label-mono" style={{ animationDelay: "900ms" }}>

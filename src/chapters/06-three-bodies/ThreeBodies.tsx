@@ -6,8 +6,8 @@ import "./ThreeBodies.css";
  *
  * Scenes:
  *   A  step 0     否定公式：桌面 AI + 机器人外壳 被盖章否掉
- *   B  steps 1-5  三端逐个亮起 → 连线汇聚到同一个核心
- *   C  step 6     积累的是什么：不是一串回复
+ *   B  step 1     三端同时亮起 → 连线汇聚到同一个核心
+ *   C  step 2     积累的是什么：不是一串回复
  */
 
 const BODIES = [
@@ -98,8 +98,8 @@ export default function ThreeBodies({ step }: ChapterStepProps) {
     );
   }
 
-  /* ─── Scene C · step 6 — 积累的是什么 ─── */
-  if (step >= 6) {
+  /* ─── Scene C · step 2 — 积累的是什么 ─── */
+  if (step >= 2) {
     return (
       <div className="tb-scene scene-pad tb-gain">
         <div className="tb-gain-lead tb-rise">
@@ -127,8 +127,8 @@ export default function ThreeBodies({ step }: ChapterStepProps) {
     );
   }
 
-  /* ─── Scene B · steps 1-5 — 三端亮起 → 汇聚 ─── */
-  const converged = step >= 5;
+  /* ─── Scene B · step 1 — 三端亮起 → 汇聚 ─── */
+  const converged = step >= 1;
   return (
     <div className="tb-scene scene-pad tb-trio">
       <div className="tb-trio-head">
@@ -141,8 +141,8 @@ export default function ThreeBodies({ step }: ChapterStepProps) {
 
       <div className="tb-cards">
         {BODIES.map((b, i) => {
-          const lit = step >= i + 2;
-          const active = step === i + 2;
+          const lit = converged || step >= i + 2;
+          const active = !converged && step === i + 2;
           return (
             <div
               key={b.id}
@@ -152,6 +152,7 @@ export default function ThreeBodies({ step }: ChapterStepProps) {
                 active ? "is-active" : "",
                 converged ? "is-linked" : "",
               ].join(" ")}
+              style={{ animationDelay: `${i * 160}ms` }}
             >
               <div className="tb-card-tag label-mono">{`BODY 0${i + 1}`}</div>
               {lit ? (

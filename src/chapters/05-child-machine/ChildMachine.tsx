@@ -8,7 +8,7 @@ import "./ChildMachine.css";
  *   A  step 0     1950 时间锚点 + 图灵档案照
  *   B  step 1     成人出厂 vs 被教育长大（环境/反馈/时间生长线）
  *   C  step 2     角色转换：工程师 → 训练员
- *   D  steps 3-6  三个可教学片段逐个出现，最后升格为"可教学片段"
+ *   D  step 3     三个日常命令升格为"可教学片段"
  */
 
 const EPISODES = [
@@ -124,8 +124,8 @@ export default function ChildMachine({ step }: ChapterStepProps) {
     );
   }
 
-  /* ─── Scene D · steps 3-6 — 可教学片段 ─── */
-  const upgraded = step >= 6;
+  /* ─── Scene D · step 3 — 可教学片段 ─── */
+  const upgraded = step >= 3;
   return (
     <div className="cm-scene scene-pad cm-teach">
       <div className="cm-teach-head">
@@ -136,9 +136,9 @@ export default function ChildMachine({ step }: ChapterStepProps) {
 
       <div className="cm-bubbles">
         {EPISODES.map((e, i) => {
-          const shown = step >= i + 3;
+          const shown = upgraded || step >= i + 3;
           if (!shown) return <div key={e.quote} className="cm-bubble-slot" />;
-          const latest = step === i + 3;
+          const latest = !upgraded && step === i + 3;
           return (
             <div key={e.quote} className="cm-bubble-slot">
               <div
@@ -147,6 +147,7 @@ export default function ChildMachine({ step }: ChapterStepProps) {
                   latest ? "is-latest" : "",
                   upgraded ? "is-upgraded" : !latest ? "is-past" : "",
                 ].join(" ")}
+                style={{ animationDelay: `${i * 180}ms` }}
               >
                 <div className="cm-bubble-say">
                   <span className="cm-bubble-once">一次</span>

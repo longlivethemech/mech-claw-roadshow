@@ -5,10 +5,10 @@ import "./CostWall.css";
  * Chapter 01 — cost-wall · 具身智能卡在成本结构上
  *
  * Scenes:
- *   A  step 0     冷开场：真实度 → 成本 陡升曲线
- *   B  steps 1-3  三个成本压力点逐个亮起（块堆 / 龟速条 / 长时间轴）
- *   C  steps 4-7  进入真实空间：成本尖峰 + 三个风险逐个砸章
- *   D  step 8     定论：路径撞在成本墙上，没打穿
+ *   A  step 0  冷开场：真实度 → 成本 陡升曲线
+ *   B  step 1  三个成本压力点成组亮起
+ *   C  step 2  进入真实空间：成本尖峰 + 三个风险砸章
+ *   D  step 3  定论：路径撞在成本墙上，没打穿
  */
 
 const PRESSURES = [
@@ -107,8 +107,8 @@ export default function CostWall({ step }: ChapterStepProps) {
     );
   }
 
-  /* ─── Scene B · steps 1-3 — 三个压力点逐个亮起 ─── */
-  if (step >= 1 && step <= 3) {
+  /* ─── Scene B · step 1 — 三个压力点成组亮起 ─── */
+  if (step === 1) {
     return (
       <div className="cw-scene scene-pad">
         <div className="cw-grid-head">
@@ -119,8 +119,8 @@ export default function CostWall({ step }: ChapterStepProps) {
 
         <div className="cw-grid">
           {PRESSURES.map((p, i) => {
-            const revealed = step >= i + 1;
-            const active = step === i + 1;
+            const revealed = true;
+            const active = true;
             if (!revealed) {
               return (
                 <div key={p.num} className="cw-slot cw-slot-ghost">
@@ -132,6 +132,7 @@ export default function CostWall({ step }: ChapterStepProps) {
               <div
                 key={p.num}
                 className={`cw-slot cw-slot-live ${active ? "is-active" : "is-past"}`}
+                style={{ animationDelay: `${i * 150}ms` }}
               >
                 <div className="cw-slot-num hero-num">{p.num}</div>
                 <div className="cw-slot-title">{p.title}</div>
@@ -188,8 +189,8 @@ export default function CostWall({ step }: ChapterStepProps) {
     );
   }
 
-  /* ─── Scene C · steps 4-7 — 真实空间：尖峰 + 风险砸章 ─── */
-  if (step >= 4 && step <= 7) {
+  /* ─── Scene C · step 2 — 真实空间：尖峰 + 风险砸章 ─── */
+  if (step === 2) {
     return (
       <div className="cw-scene scene-pad cw-real">
         <div className="cw-real-head">
@@ -221,12 +222,15 @@ export default function CostWall({ step }: ChapterStepProps) {
 
         <div className="cw-stamps">
           {RISKS.map((r, i) => {
-            const shown = step >= i + 5;
+            const shown = true;
             if (!shown) return <div key={r.title} className="cw-stamp-slot" />;
-            const isLatest = step === i + 5;
+            const isLatest = i === RISKS.length - 1;
             return (
               <div key={r.title} className="cw-stamp-slot">
-                <div className={`cw-stamp ${isLatest ? "is-latest" : "is-set"}`}>
+                <div
+                  className={`cw-stamp ${isLatest ? "is-latest" : "is-set"}`}
+                  style={{ animationDelay: `${900 + i * 220}ms` }}
+                >
                   <div className="cw-stamp-title">{r.title}</div>
                   <div className="cw-stamp-sub label-mono">{r.sub}</div>
                 </div>
