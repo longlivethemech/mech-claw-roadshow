@@ -1,16 +1,18 @@
 import type { ChapterDef } from "./types";
-import CostDataTrap from "../chapters/01-cost-data-trap/CostDataTrap";
-import { narrations as costDataTrapNarrations } from "../chapters/01-cost-data-trap/narrations";
-import DailyEntry from "../chapters/02-daily-entry/DailyEntry";
-import { narrations as dailyEntryNarrations } from "../chapters/02-daily-entry/narrations";
-import ChildMachineV3 from "../chapters/03-child-machine-v3/ChildMachineV3";
-import { narrations as childMachineV3Narrations } from "../chapters/03-child-machine-v3/narrations";
-import ThreeBodiesV3 from "../chapters/04-three-bodies-v3/ThreeBodiesV3";
-import { narrations as threeBodiesV3Narrations } from "../chapters/04-three-bodies-v3/narrations";
-import LearnWithYou from "../chapters/05-learn-with-you/LearnWithYou";
-import { narrations as learnWithYouNarrations } from "../chapters/05-learn-with-you/narrations";
-import PlatformClose from "../chapters/06-platform-close/PlatformClose";
-import { narrations as platformCloseNarrations } from "../chapters/06-platform-close/narrations";
+import CostWall from "../chapters/01-cost-wall/CostWall";
+import { narrations as costWallNarrations } from "../chapters/01-cost-wall/narrations";
+import Cleanroom from "../chapters/02-cleanroom/Cleanroom";
+import { narrations as cleanroomNarrations } from "../chapters/02-cleanroom/narrations";
+import CostLoop from "../chapters/03-cost-loop/CostLoop";
+import { narrations as costLoopNarrations } from "../chapters/03-cost-loop/narrations";
+import NewPath from "../chapters/04-new-path/NewPath";
+import { narrations as newPathNarrations } from "../chapters/04-new-path/narrations";
+import ChildMachine from "../chapters/05-child-machine/ChildMachine";
+import { narrations as childMachineNarrations } from "../chapters/05-child-machine/narrations";
+import ThreeBodies from "../chapters/06-three-bodies/ThreeBodies";
+import { narrations as threeBodiesNarrations } from "../chapters/06-three-bodies/narrations";
+import Platform from "../chapters/07-platform/Platform";
+import { narrations as platformNarrations } from "../chapters/07-platform/narrations";
 
 /**
  * Order = order of presentation.
@@ -25,39 +27,45 @@ import { narrations as platformCloseNarrations } from "../chapters/06-platform-c
  */
 export const CHAPTERS: ChapterDef[] = [
   {
-    id: "cost-data-trap",
-    title: "成本 / 数据困局",
-    narrations: costDataTrapNarrations,
-    Component: CostDataTrap,
+    id: "cost-wall",
+    title: "具身智能卡在成本结构上",
+    narrations: costWallNarrations,
+    Component: CostWall,
   },
   {
-    id: "daily-entry",
-    title: "低成本身体进入日常",
-    narrations: dailyEntryNarrations,
-    Component: DailyEntry,
+    id: "cleanroom",
+    title: "无尘房里的精密仪器",
+    narrations: cleanroomNarrations,
+    Component: Cleanroom,
   },
   {
-    id: "child-machine-v3",
-    title: "Child Machine",
-    narrations: childMachineV3Narrations,
-    Component: ChildMachineV3,
+    id: "cost-loop",
+    title: "贵，所以少；少，所以更贵",
+    narrations: costLoopNarrations,
+    Component: CostLoop,
   },
   {
-    id: "three-bodies-v3",
+    id: "new-path",
+    title: "智械宝贝换一条路",
+    narrations: newPathNarrations,
+    Component: NewPath,
+  },
+  {
+    id: "child-machine",
+    title: "机器可以被教育着长大",
+    narrations: childMachineNarrations,
+    Component: ChildMachine,
+  },
+  {
+    id: "three-bodies",
     title: "三端共存的身体",
-    narrations: threeBodiesV3Narrations,
-    Component: ThreeBodiesV3,
+    narrations: threeBodiesNarrations,
+    Component: ThreeBodies,
   },
   {
-    id: "learn-with-you",
-    title: "成长为世界经验",
-    narrations: learnWithYouNarrations,
-    Component: LearnWithYou,
-  },
-  {
-    id: "platform-close",
+    id: "platform",
     title: "低成本持续学习平台",
-    narrations: platformCloseNarrations,
-    Component: PlatformClose,
+    narrations: platformNarrations,
+    Component: Platform,
   },
 ];

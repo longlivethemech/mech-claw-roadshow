@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, zhixie-baobei-v3-vision-ppt]
   workflow_dispatch:
 
 # Allow the workflow to deploy to Pages via OIDC.
@@ -27,10 +27,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: npm ci --prefix ppt/presentation
-      - run: npm run build --prefix ppt/presentation
-      # Mount the new "智械宝贝" deck at /ppt/ alongside the root roadshow site.
-      - run: mkdir -p dist/ppt && cp -r ppt/presentation/dist/. dist/ppt/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

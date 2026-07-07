@@ -1,34 +1,32 @@
 /* ─────────────────────────────────────────────────────────────────────
- * Theme · bold-signal
- *   Hero pitch-deck dark. Dark canvas with a single hot orange as the
- *   focal accent — chapters build huge accent-colored cards on top of
- *   the dark surface. Archivo Black for display (chunky modernist
- *   slogans), Space Grotesk for body, JetBrains Mono for tabular badges.
+ * Theme · bold-signal · mech-claw warm-amber variant
+ *   Cinematic pitch-deck dark, warmed toward candle-lit amber so the
+ *   "living companion" soul reads through the investor-pitch frame.
+ *   Base = bold-signal (Archivo Black display, Space Grotesk body,
+ *   JetBrains Mono badges); palette shifted from hot signal-orange to a
+ *   warm honey-amber on a warm near-black canvas (lamplight in a dark room).
  *
- *   --shell + --surface form a soft diagonal gradient (via
- *   --surface-pattern) so the stage doesn't read as flat black.
- *
- *   character knobs:
+ *   character knobs (unchanged from bold-signal):
  *     • hero numbers   — Archivo Black, weight 900, near-zero tracking
- *     • rule           — 2px solid (mid-weight, modern)
- *     • card           — refined 12px radius (chunk + soft)
- *     • surface        — gentle diagonal gradient (#1a1a1a → #2d2d2d)
- *     • motion         — punchy ease-out (quick reveals)
+ *     • rule           — 2px solid
+ *     • card           — 12px radius
+ *     • surface        — gentle warm diagonal gradient
+ *     • motion         — punchy ease-out
  * ───────────────────────────────────────────────────────────────────── */
 :root {
-  /* ─── palette ─── */
-  --shell:        #0c0c0c;
-  --surface:      #1a1a1a;
-  --surface-2:    #2d2d2d;
-  --surface-3:    #3a3a3a;
-  --text:         #f5f5f5;
-  --text-2:       #d8d8d8;
-  --text-mute:    #8a8a8a;
-  --text-faint:   #5a5a5a;
-  --rule:         #3d3d3d;
-  --accent:       #ff5722;             /* hot signal orange */
-  --accent-soft:  rgba(255, 87, 34, 0.14);
-  --accent-glow:  rgba(255, 87, 34, 0.50);
+  /* ─── palette · warm near-black + honey amber ─── */
+  --shell:        #0a0908;
+  --surface:      #15120e;
+  --surface-2:    #221d16;
+  --surface-3:    #322a20;
+  --text:         #f7f3ec;
+  --text-2:       #d6cfc3;
+  --text-mute:    #8c8377;
+  --text-faint:   #595148;
+  --rule:         #39312a;
+  --accent:       #ff9a3d;             /* warm honey amber */
+  --accent-soft:  rgba(255, 154, 61, 0.15);
+  --accent-glow:  rgba(255, 154, 61, 0.50);
 
   /* ─── fonts ─── */
   --font-display-cn: "Noto Sans SC", "Source Han Sans SC", -apple-system, sans-serif;
@@ -55,17 +53,21 @@
   --stage-pad-x:   100px;
   --stage-pad-y:   80px;
   --card-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 24px 60px rgba(0, 0, 0, 0.50),
     0 0 0 1px rgba(255, 255, 255, 0.04);
   --shadow-stage:
-    0 60px 160px rgba(0, 0, 0, 0.60),
+    0 60px 160px rgba(0, 0, 0, 0.62),
     0 0 0 1px rgba(255, 255, 255, 0.05);
 
-  /* ─── decoration: diagonal hero gradient (signal) ─── */
+  /* ─── decoration: warm diagonal hero gradient ─── */
   --surface-pattern:
-    linear-gradient(135deg, rgba(255, 87, 34, 0.0) 0%, rgba(255, 87, 34, 0.04) 40%, transparent 70%),
-    linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+    linear-gradient(135deg, rgba(255, 154, 61, 0.0) 0%, rgba(255, 154, 61, 0.05) 38%, transparent 68%),
+    linear-gradient(135deg, #15120e 0%, #241d15 50%, #14110d 100%);
   --surface-pattern-size: 100% 100%, 100% 100%;
   --surface-pattern-blend: normal, normal;
   --surface-pattern-opacity: 1;
+
+  /* ─── optional soft cinematic vignette (warm edges) ─── */
+  --surface-vignette:
+    radial-gradient(130% 100% at 50% 32%, transparent 58%, rgba(0, 0, 0, 0.34) 100%);
 }
